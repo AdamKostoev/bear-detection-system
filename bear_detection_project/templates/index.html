@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Детекция медведей</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <h1>Детекция медведей </h1>
+
+    <form method="post" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <button type="submit">Запустить детекцию</button>
+    </form>
+
+    {% if result_image %}
+        <h2>Результат</h2>
+        <p>Обнаружено медведей: {{ detections }}</p>
+        <img src="{{ url_for('static', filename=result_image) }}" width="600">
+    {% endif %}
+
+    <h3>Статистика</h3>
+<ul>
+    <li>Всего запросов: {{ total_requests }}</li>
+    <li>Всего обнаружено медведей: {{ total_bears }}</li>
+</ul>
+
+<hr>
+    <h3>Отчёт</h3>
+<a href="/download_report">
+    <button>Скачать Excel-отчёт</button>
+</a>
+
+
+</body>
+</html>
